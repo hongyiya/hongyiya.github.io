@@ -13,6 +13,9 @@
             --dark: #0c1033;
             --darker: #080b24;
             --light: #ffffff;
+            --success: #43a047;
+            --warning: #ff9800;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
         }
         
         * {
@@ -45,13 +48,14 @@
         
         /* 导航栏样式 */
         header {
-            padding: 20px 0;
+            padding: 15px 0;
             position: sticky;
             top: 0;
             z-index: 100;
             backdrop-filter: blur(10px);
-            background: rgba(8, 11, 36, 0.8);
+            background: rgba(8, 11, 36, 0.9);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
         }
         
         nav {
@@ -63,11 +67,16 @@
         .logo {
             font-size: 28px;
             font-weight: 700;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: flex;
             align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
         }
         
         .logo i {
@@ -84,8 +93,9 @@
             color: var(--light);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: all 0.3s;
             position: relative;
+            padding: 8px 5px;
         }
         
         .nav-links a:hover {
@@ -95,12 +105,13 @@
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
-            height: 2px;
-            background: var(--accent);
+            height: 3px;
+            background: var(--gradient);
             transition: width 0.3s;
+            border-radius: 3px;
         }
         
         .nav-links a:hover::after {
@@ -109,17 +120,19 @@
         
         /* 英雄区域样式 */
         .hero {
-            padding: 100px 0 50px;
+            padding: 120px 0 70px;
             text-align: center;
         }
         
         .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: gradientShift 5s infinite alternate;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
         }
         
         @keyframes gradientShift {
@@ -132,35 +145,67 @@
         }
         
         .hero p {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             max-width: 700px;
-            margin: 0 auto 30px;
-            color: rgba(255, 255, 255, 0.8);
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
         }
         
         .typed-text {
             color: var(--accent);
             font-weight: 600;
+            position: relative;
+        }
+        
+        .typed-text::after {
+            content: '|';
+            position: absolute;
+            right: -8px;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
         
         .btn {
             display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 14px 35px;
+            background: var(--gradient);
             color: white;
             border: none;
-            border-radius: 30px;
-            font-size: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             text-decoration: none;
-            margin: 10px;
+            margin: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
         }
         
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
         
         .btn-accent {
@@ -169,33 +214,34 @@
         
         /* 关于部分样式 */
         .section {
-            padding: 80px 0;
+            padding: 100px 0;
         }
         
         .section-title {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 60px;
+            font-size: 3rem;
+            margin-bottom: 70px;
             color: var(--light);
             position: relative;
+            font-weight: 700;
         }
         
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -15px;
+            bottom: -20px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            border-radius: 2px;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
         }
         
         .about-content {
             display: flex;
             align-items: center;
-            gap: 50px;
+            gap: 60px;
         }
         
         .about-text {
@@ -203,203 +249,332 @@
         }
         
         .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
+            font-size: 2rem;
+            margin-bottom: 25px;
             color: var(--accent);
+            font-weight: 600;
         }
         
         .about-text p {
-            margin-bottom: 15px;
-            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            line-height: 1.8;
         }
         
         .skills {
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
-            margin-top: 20px;
+            margin-top: 25px;
         }
         
         .skill {
             background: rgba(255, 255, 255, 0.1);
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
             backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .skill:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         /* 洛谷信息样式 */
         .luogu-info {
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 30px;
-            margin: 30px auto;
-            max-width: 800px;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 900px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .luogu-info:hover {
+            transform: translateY(-5px);
         }
         
         .luogu-info h3 {
             color: var(--accent);
-            margin-bottom: 20px;
-            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        
+        .luogu-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.85);
         }
         
         .luogu-stats {
             display: flex;
             justify-content: space-around;
             flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 25px;
+            margin-top: 40px;
         }
         
         .stat {
             background: rgba(0, 0, 0, 0.3);
-            padding: 20px;
-            border-radius: 10px;
-            min-width: 150px;
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 170px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
         
         .stat-number {
-            font-size: 2rem;
+            font-size: 2.5rem;
             font-weight: 700;
             color: var(--primary);
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
         }
         
         .stat-label {
             color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
+            font-size: 1rem;
         }
         
         .luogu-link {
             display: inline-block;
-            margin-top: 30px;
-            padding: 10px 20px;
-            background: linear-gradient(45deg, #ff2d75, #6e45e2);
+            margin-top: 40px;
+            padding: 12px 30px;
+            background: var(--gradient);
             color: white;
             text-decoration: none;
-            border-radius: 5px;
-            transition: transform 0.3s;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         .luogu-link:hover {
             transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
         
         /* 访客计数器样式 */
         .counter-section {
             text-align: center;
-            padding: 40px 0;
+            padding: 60px 0;
+        }
+        
+        .counter-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
         
         .counter-text {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
         }
         
         .counter-image {
             max-width: 100%;
-            border-radius: 10px;
-            margin-top: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .counter-image:hover {
+            transform: scale(1.02);
         }
         
         /* 项目部分样式 */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 40px;
         }
         
         .project-card {
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
+            border-radius: 20px;
             overflow: hidden;
-            transition: transform 0.3s;
+            transition: all 0.3s;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
         
         .project-card:hover {
             transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
         }
         
         .project-img {
-            height: 200px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            height: 220px;
+            background: var(--gradient);
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0,0,0,0.2), transparent);
         }
         
         .project-img i {
-            font-size: 4rem;
+            font-size: 5rem;
             color: white;
-            opacity: 0.8;
+            opacity: 0.9;
+            z-index: 1;
         }
         
         .project-content {
-            padding: 20px;
+            padding: 25px;
         }
         
         .project-content h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
             color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .project-content p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .project-btn:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         /* 联系部分样式 */
         .contact-content {
             text-align: center;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
         }
         
         .contact-content p {
-            margin-bottom: 30px;
-            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.2rem;
+            line-height: 1.8;
         }
         
         .social-links {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 25px;
+            margin-top: 40px;
         }
         
         .social-links a {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            background: var(--gradient);
             color: white;
-            font-size: 1.5rem;
-            transition: transform 0.3s;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .social-links a:hover::before {
+            left: 100%;
         }
         
         .social-links a:hover {
-            transform: translateY(-5px);
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
         
         /* 页脚样式 */
         footer {
             text-align: center;
-            padding: 30px 0;
-            margin-top: 50px;
+            padding: 40px 0;
+            margin-top: 80px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: rgba(255, 255, 255, 0.6);
+            background: rgba(8, 11, 36, 0.5);
         }
         
         /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
             }
             
             .about-content {
@@ -414,6 +589,37 @@
                 flex-direction: column;
                 align-items: center;
             }
+            
+            .stat {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
         }
     </style>
 </head>
@@ -457,19 +663,17 @@
             <h2 class="section-title">关于我</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <h3>热情驱动的开发者</h3>
-                    <p>您好！我是Hongyi Ya，一名充满失败的蒟蒻。</p>
-                    <p>拥有5月以上的开发经验，我相信优秀的废物和卓越的偷懒可以实现完美的平衡。</p>
+                    <h3>热情驱动的废物</h3>
+                    <p>您好！我是Hongyi Ya，一名充满失败的蒟蒻。我致力于通过代码创造美观且功能强大的数字体验。</p>
+                    <p>拥有5月以上的开发经验，我擅长将复杂的技术挑战转化为直观的用户解决方案。我相信优秀的废物和卓越的偷懒可以实现完美的平衡。</p>
                     
                     <div class="skills">
-                        <span class="skill">JavaScript</span>
-                        <span class="skill">React</span>
-                        <span class="skill">Node.js</span>
                         <span class="skill">Python</span>
-                        <span class="skill">UI/UX设计</span>
-                        <span class="skill">WebGL</span>
-                        <span class="skill">Git</span>
-                        <span class="skill">DevOps</span>
+                        <span class="skill">C++</span>
+                        <span class="skill">摸鱼</span>
+                        <span class="skill">偷懒</span>
+                        <span class="skill">拖延症</span>
+                        <span class="skill">白日梦</span>
                     </div>
                 </div>
             </div>
@@ -482,7 +686,7 @@
             <h2 class="section-title">洛谷账号</h2>
             <div class="luogu-info">
                 <h3><i class="fas fa-trophy"></i> 我的洛谷竞赛记录</h3>
-                <p>我在洛谷平台上积极参与算法竞赛和编程挑战，不断提升自己的编程能力。</p>
+                <p>我在洛谷平台上积极失败算法竞赛和编程挑战，不断减弱自己的编程能力。</p>
                 
                 <div class="luogu-stats">
                     <div class="stat">
@@ -513,10 +717,12 @@
     <!-- 访客计数器 -->
     <section class="counter-section">
         <div class="container">
-            <div class="counter-text">
-                <p>你是第</p>
-                <img src="https://count.loliai.link/get/@:LuoHongyi?theme=gelbooru" alt="访客计数器" class="counter-image">
-                <p>位来到这里的人</p>
+            <div class="counter-container">
+                <div class="counter-text">
+                    <p>你是第</p>
+                    <img src="https://count.loliai.link/get/@:LuoHongyi?theme=gelbooru" alt="访客计数器" class="counter-image">
+                    <p>位来到这里的人</p>
+                </div>
             </div>
         </div>
     </section>
@@ -524,15 +730,18 @@
     <!-- 项目部分 -->
     <section id="projects" class="section">
         <div class="container">
-            <h2 class="section-title">精选废物</h2>
+            <h2 class="section-title">精选项(废)目(物)</h2>
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-img">
                         <i class="fas fa-chart-line"></i>
                     </div>
                     <div class="project-content">
-                        <h3>hydro废物</h3>
-                        <p>废物主页：https://hydro.ac/user/44607</p>
+                        <h3>Hydro</h3>
+                        <p>一个在线判题系统，我在上面摸鱼和假装学习算法。</p>
+                        <a href="https://hydro.ac/user/44607" class="project-btn" target="_blank">
+                            访问我的Hydro主页
+                        </a>
                     </div>
                 </div>
                 
@@ -541,18 +750,24 @@
                         <i class="fas fa-robot"></i>
                     </div>
                     <div class="project-content">
-                        <h3>废物洛谷</h3>
-                        <p>废物洛谷主页https://www.luogu.com.cn/user/1391550。</p>
+                        <h3>洛谷</h3>
+                        <p>算法竞赛社区，我在这里展示我的蒟蒻实力和摸鱼技巧。</p>
+                        <a href="https://www.luogu.com.cn/user/1391550" class="project-btn" target="_blank">
+                            访问我的洛谷主页
+                        </a>
                     </div>
                 </div>
                 
                 <div class="project-card">
                     <div class="project-img">
-                        <i class="fas fa-shopping-cart"></i>
+                        <i class="fab fa-github"></i>
                     </div>
                     <div class="project-content">
-                        <h3>废物不知道</h3>
-                        <p>不知道怎么写了，故罢！</p>
+                        <h3>GitHub</h3>
+                        <p>代码托管平台，存放着我各种半成品和未完成的项目。</p>
+                        <a href="https://github.com/hongyiya" class="project-btn" target="_blank">
+                            访问我的GitHub主页
+                        </a>
                     </div>
                 </div>
             </div>
@@ -580,7 +795,7 @@
     <!-- 页脚 -->
     <footer>
         <div class="container">
-            <p>© 2025 Hongyi Ya. 所有权利保留.</p>
+            <p>© 2025 Hongyi Ya. 所有权利保留. | 摸鱼许可证编号: 2025HY001</p>
         </div>
     </footer>
     
@@ -625,35 +840,85 @@
         
         // 打字机效果
         const typedTextSpan = document.querySelector(".typed-text");
-        const textArray = ["洛谷蒟蒻", "bilibili废物", "问题制造者", "技术废物"];
+        const textArray = ["洛谷蒟蒻", "bilibili废物", "问题制造者", "技术废物", "摸鱼专家", "偷懒大师"];
         let textArrayIndex = 0;
         let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+        let pauseTime = 2000;
         
         function type() {
-            if (charIndex < textArray[textArrayIndex].length) {
-                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(type, 100);
-            } else {
-                setTimeout(erase, 2000);
-            }
-        }
-        
-        function erase() {
-            if (charIndex > 0) {
-                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+            const currentText = textArray[textArrayIndex];
+            
+            if (isDeleting) {
+                // 删除文字
+                typedTextSpan.textContent = currentText.substring(0, charIndex - 1);
                 charIndex--;
-                setTimeout(erase, 50);
+                typingSpeed = 50;
             } else {
+                // 添加文字
+                typedTextSpan.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+            
+            // 判断状态转换
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typingSpeed = pauseTime;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
                 textArrayIndex++;
                 if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-                setTimeout(type, 500);
             }
+            
+            setTimeout(type, typingSpeed);
         }
         
         // 页面加载完成后启动打字效果
         document.addEventListener("DOMContentLoaded", function() {
             setTimeout(type, 1000);
+            
+            // 添加滚动动画效果
+            const scrollElements = document.querySelectorAll('.section, .project-card, .luogu-info, .stat');
+            
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+            
+            const displayScrollElement = (element) => {
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
+            };
+            
+            const hideScrollElement = (element) => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(20px)";
+            };
+            
+            // 初始化元素状态
+            scrollElements.forEach(el => {
+                el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                hideScrollElement(el);
+            });
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach(el => {
+                    if (elementInView(el, 1.2)) {
+                        displayScrollElement(el);
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+            
+            // 初始检查
+            handleScrollAnimation();
         });
     </script>
 </body>
